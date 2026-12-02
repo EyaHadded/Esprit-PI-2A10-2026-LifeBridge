@@ -1,7 +1,7 @@
 <?php
-/** Tableau de bord du backoffice. Les compteurs utilisateurs viennent de MySQL. */
-require_once __DIR__ . '/../Models/Model.php';
+/** Tableau de bord du backoffice. */
 require_once __DIR__ . '/../../../Controllers/UserService.php';
+require_once __DIR__ . '/../../../Controllers/OrganDonationService.php';
 require_once __DIR__ . '/../../../Controllers/AccessController.php';
 
 class DashboardController extends Controller
@@ -12,6 +12,7 @@ class DashboardController extends Controller
     public function index()
     {
         $service = new UserService();
+        $organService = new OrganDonationService();
         $roles = array();
 
         foreach (AccessController::$LABELS as $role => $label) {
@@ -30,11 +31,18 @@ class DashboardController extends Controller
             );
         }
 
+        $organOverview = $organService->getAdminOverview();
         $this->render('dashboard', array(
-            'stats' => array('sang' => 12580, 'organes' => 1240, 'users' => $service->countAll(), 'campagnes' => 8),
+            'stats' => array(
+                'sang' => 12580,
+                'organes' => $organOverview['declarations']['total'],
+                'users' => $service->countAll(),
+                'campagnes' => 8
+            ),
             'roles' => $roles,
             'users' => $latest,
-            'dons' => Model::dons()
+            'organOverview' => $organOverview,
+            'organActivity' => $organService->getRecentActivityForAdmin(6)
         ), 'dashboard_scripts');
     }
 }

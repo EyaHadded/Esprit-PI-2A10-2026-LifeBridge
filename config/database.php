@@ -1,7 +1,7 @@
 <?php
 /**
- * Connexion unique à la base de données avec PDO.
- * Les requêtes préparées sont utilisées dans UserService.
+ * Connexion à la base lifebridge, réservée aux comptes et à l'authentification.
+ * Les données du module Don d'organes utilisent config/organ_database.php.
  */
 class Database
 {

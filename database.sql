@@ -1,4 +1,6 @@
-CREATE DATABASE IF NOT EXISTS lifebridge CHARACTER SET utf8mb4;
+-- Base de données réservée à la gestion des utilisateurs et à l'authentification.
+-- Les données du module Don d'organes sont installées séparément avec database_organes.sql.
+CREATE DATABASE IF NOT EXISTS lifebridge CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE lifebridge;
 
 CREATE TABLE IF NOT EXISTS users (

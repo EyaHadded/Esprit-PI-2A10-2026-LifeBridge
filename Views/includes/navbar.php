@@ -24,7 +24,9 @@ function navActive($page, $currentPage) { return $page === $currentPage ? 'activ
         <a href="index.php?page=don-organes" class="nav-item nav-link <?= navActive('don-organes', $currentPage) ?>">Don d'organes</a>
         <a href="index.php?page=campagnes"   class="nav-item nav-link <?= navActive('campagnes', $currentPage) ?>">Campagnes</a>
       <?php endif; ?>
-      <a href="index.php?page=demandes"    class="nav-item nav-link <?= navActive('demandes', $currentPage) ?>">Demandes</a>
+      <?php if (!empty($_SESSION['user_id']) && isset($_SESSION['role']) && ($_SESSION['role'] === 'citoyen' || $_SESSION['role'] === 'agent_sante')): ?>
+        <a href="index.php?page=demandes" class="nav-item nav-link <?= navActive('demandes', $currentPage) ?>"><?= $_SESSION['role'] === 'citoyen' ? 'Mes demandes' : 'Demandes envoyées' ?></a>
+      <?php endif; ?>
       <a href="index.php?page=contact"     class="nav-item nav-link <?= navActive('contact', $currentPage) ?>">Contact</a>
       <?php if (!empty($_SESSION['user_id'])): ?>
         <a href="<?= e(AccessController::homeUrl((isset($_SESSION['role']) ? $_SESSION['role'] : null))) ?>" class="btn btn-lb ms-lg-3 mt-2 mt-lg-0"><i class="bi bi-person"></i> Mon espace</a>

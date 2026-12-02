@@ -7,19 +7,54 @@ require_once __DIR__ . '/../Models/User.php';
 require_once __DIR__ . '/UserService.php';
 require_once __DIR__ . '/AccessController.php';
 require_once __DIR__ . '/Validator.php';
+require_once __DIR__ . '/OrganDonationService.php';
 
 class EspaceController extends Controller
 {
     public function citoyen()
     {
         AccessController::requireRole('citoyen');
-        $this->render('espace-citoyen', array('user' => $this->currentUser()));
+        $user = $this->currentUser();
+        $organService = new OrganDonationService();
+        $this->render('espace-citoyen', array(
+            'user' => $user,
+            'declaration' => $organService->getDeclarationForUser($user->getId()),
+            'notifications' => $organService->getNotifications($user->getId(), 5)
+        ));
     }
 
     public function sante()
     {
         AccessController::requireRole('agent_sante');
-        $this->render('espace-sante', array('user' => $this->currentUser()));
+        $user = $this->currentUser();
+        $organService = new OrganDonationService();
+        $organs = $organService->getOrgans();
+        $governorates = array(
+            'Tunis', 'Ariana', 'Ben Arous', 'Manouba', 'Nabeul', 'Zaghouan',
+            'Bizerte', 'Béja', 'Jendouba', 'Le Kef', 'Siliana', 'Sousse',
+            'Monastir', 'Mahdia', 'Sfax', 'Kairouan', 'Kasserine', 'Sidi Bouzid',
+            'Gabès', 'Médenine', 'Tataouine', 'Gafsa', 'Tozeur', 'Kébili'
+        );
+
+        $filters = array(
+            'organe_id' => isset($_GET['organe_id']) ? (int) $_GET['organe_id'] : 0,
+            'gouvernorat' => isset($_GET['gouvernorat']) && is_string($_GET['gouvernorat']) ? trim($_GET['gouvernorat']) : '',
+            'delegation' => isset($_GET['delegation']) && is_string($_GET['delegation']) ? trim($_GET['delegation']) : ''
+        );
+        if (!in_array($filters['gouvernorat'], $governorates, true)) {
+            $filters['gouvernorat'] = '';
+        }
+
+        $this->render('espace-sante', array(
+            'user' => $user,
+            'organs' => $organs,
+            'governorates' => $governorates,
+            'filters' => $filters,
+            'declarations' => $organService->searchActiveDeclarations($filters),
+            'requests' => $organService->getRequestsForAgent($user->getId()),
+            'notifications' => $organService->getNotifications($user->getId(), 5),
+            'csrfToken' => Csrf::token()
+        ));
     }
 
     /** Profil personnel : modification ou suppression du compte connecté. */

@@ -7,7 +7,7 @@ $items = [
   'receveurs'    => ['Receveurs','bi-heart-pulse'],
   'campagnes'    => ['Campagnes','bi-megaphone'],
   'dons-sang'    => ['Dons de sang','bi-droplet-half'],
-  'dons-organes' => ["Dons d'organes",'bi-lungs'],
+  'dons-organes' => ["Suivi dons d'organes",'bi-lungs'],
   'messages'     => ['Messages','bi-envelope'],
   'parametres'   => ['Paramètres','bi-gear'],
 ];
